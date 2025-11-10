@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore our comprehensive suite of digital solutions - web development, strategy, cloud services, and consulting."
+    />
+    <meta
+      name="keywords"
+      content="services, web development, digital strategy, cloud solutions, consulting"
+    />
+    <meta name="author" content="CyberEU" />
+    <meta property="og:title" content="Services | CyberEU" />
+    <meta
+      property="og:description"
+      content="Premium digital solutions tailored to your business needs."
+    />
+    <meta property="og:url" content="https://cybereu.com/services" />
+    <title>Services | CyberEU</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Interactive Services Styles */
+      .service-card {
+        cursor: pointer;
+        position: relative;
+      }
+
+      .service-card-inner {
+        position: relative;
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .service-details {
+        display: none;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 2px solid var(--neutral-200);
+        animation: slideDown 0.3s ease-out;
+      }
+
+      .service-card.expanded .service-details {
+        display: block;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .service-features {
+        list-style: none;
+        margin: 1rem 0;
+      }
+
+      .service-features li {
+        padding: 0.5rem 0;
+        padding-left: 1.5rem;
+        position: relative;
+        color: var(--neutral-600);
+        font-size: 0.95rem;
+      }
+
+      .service-features li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--secondary);
+        font-weight: bold;
+      }
+
+      .expand-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        color: var(--secondary);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .service-card.expanded .expand-btn {
+        color: var(--accent);
+      }
+
+      .expand-icon {
+        display: inline-block;
+        transition: transform 0.3s ease;
+      }
+
+      .service-card.expanded .expand-icon {
+        transform: rotate(180deg);
+      }
+
+      /* Filter Buttons */
+      .service-filters {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 0.625rem 1.25rem;
+        border: 2px solid var(--neutral-300);
+        background: white;
+        color: var(--neutral-700);
+        border-radius: var(--radius-lg);
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--secondary);
+        color: white;
+        border-color: var(--secondary);
+        transform: translateY(-2px);
+      }
+
+      /* Pricing Callout */
+      .pricing-section {
+        margin-top: 2rem;
+        padding: 1rem;
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.05) 0%,
+          rgba(6, 182, 212, 0.05) 100%
+        );
+        border-radius: var(--radius-lg);
+        border-left: 4px solid var(--secondary);
+      }
+
+      .pricing-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--neutral-500);
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+      }
+
+      .pricing-value {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      /* Card Counter Animation */
+      @keyframes cardSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .service-card {
+        animation: cardSlideIn 0.6s ease-out forwards;
+      }
+
+      .service-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .service-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .service-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .service-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .service-card:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+      .service-card:nth-child(6) {
+        animation-delay: 0.6s;
+      }
+
+      /* Icon Animation on Hover */
+      .service-icon {
+        position: relative;
+      }
+
+      .service-icon::after {
+        content: "";
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        right: -10px;
+        bottom: -10px;
+        background: var(--gradient-accent);
+        border-radius: var(--radius-lg);
+        opacity: 0;
+        z-index: -1;
+        transition: opacity 0.3s ease;
+      }
+
+      .service-card:hover .service-icon::after {
+        opacity: 0.15;
+      }
+
+      /* Service Count Badge */
+      .service-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        background: var(--secondary);
+        color: white;
+        border-radius: 50%;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-left: 0.5rem;
+      }
+
+      @media (max-width: 768px) {
+        .service-filters {
+          flex-direction: column;
+        }
+
+        .filter-btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">CyberEU</span>
+        </div>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html#services" class="nav-link">Services</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li>
+            <a href="contact.html" class="nav-link nav-cta">Contact Us</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="hero-badge">Our Services</span>
+          <h1 class="hero-title">Comprehensive Digital Solutions</h1>
+          <p class="hero-subtitle">
+            From strategy to execution, we provide end-to-end solutions that
+            drive measurable business results.
+          </p>
+        </div>
+        <div class="hero-visual">
+          <div class="gradient-sphere"></div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- Services Grid -->
+      <section class="services">
+        <div class="container">
+          <div class="section-header">
+            <h2>
+              What We Offer
+              <span class="service-count" id="serviceCount">6</span>
+            </h2>
+            <p>Click on any service to learn more details</p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="service-filters">
+            <button class="filter-btn active" data-filter="all">
+              All Services
+            </button>
+            <button class="filter-btn" data-filter="development">
+              Development
+            </button>
+            <button class="filter-btn" data-filter="strategy">Strategy</button>
+            <button class="filter-btn" data-filter="support">Support</button>
+          </div>
+
+          <div class="services-grid">
+            <!-- Web Development -->
+            <div class="service-card" data-category="development">
+              <div class="service-card-inner">
+                <div class="service-icon">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    ></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="13" x2="12" y2="17"></line>
+                    <polyline points="9 16 12 13 15 16"></polyline>
+                  </svg>
+                </div>
+                <h3>Web Development</h3>
+                <p>
+                  Modern, responsive websites built with the latest
+                  technologies. From static sites to complex applications, we
+                  deliver pixel-perfect solutions.
+                </p>
+                <div class="service-details">
+                  <div class="pricing-section">
+                    <div class="pricing-label">Starting From</div>
+                    <div class="pricing-value">$5,000</div>
+                  </div>
+                  <ul class="service-features">
+                    <li>Responsive Design</li>
+                    <li>SEO Optimization</li>
+                    <li>Performance Tuning</li>
+                    <li>Security Implementation</li>
+                    <li>6 Months Support</li>
+                  </ul>
+                </div>
+                <button
+                  class="expand-btn"
+                  onclick="toggleCard(this.parentElement.parentElement)"
+                >
+                  <span>Learn More</span>
+                  <span class="expand-icon">▼</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Digital Strategy -->
+            <div class="service-card" data-category="strategy">
+              <div class="service-card-inner">
+                <div class="service-icon">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                  </svg>
+                </div>
+                <h3>Digital Strategy</h3>
+                <p>
+                  Data-driven strategies that align with your business goals. We
+                  analyze market trends and competition to create winning
+                  roadmaps.
+                </p>
+                <div class="service-details">
+                  <div class="pricing-section">
+                    <div class="pricing-label">Starting From</div>
+                    <div class="pricing-value">$3,000</div>
+                  </div>
+                  <ul class="service-features">
+                    <li>Market Research</li>
+                    <li>Competitor Analysis</li>
+                    <li>Strategy Roadmap</li>
+                    <li>KPI Definition</li>
+                    <li>3 Months Consulting</li>
+                  </ul>
+                </div>
+                <button
+                  class="expand-btn"
+                  onclick="toggleCard(this.parentElement.parentElement)"
+                >
+                  <span>Learn More</span>
+                  <span class="expand-icon">▼</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Cloud Solutions -->
+            <div class="service-card" data-category="support">
+              <div class="service-card-inner">
+                <div class="service-icon">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                    ></path>
+                  </svg>
+                </div>
+                <h3>Cloud Solutions</h3>
+                <p>
+                  Scalable cloud infrastructure and migration services. Optimize
+                  costs, improve reliability, and enhance performance with cloud
+                  technology.
+                </p>
+                <div class="service-details">
+                  <div class="pricing-section">
+                    <div class="pricing-label">Starting From</div>
+                    <div class="pricing-value">$2,000/mo</div>
+                  </div>
+                  <ul class="service-features">
+                    <li>Cloud Architecture Design</li>
+                    <li>Data Migration</li>
+                    <li>Infrastructure Setup</li>
+                    <li>Continuous Monitoring</li>
+                    <li>24/7 Support</li>
+                  </ul>
+                </div>
+                <button
+                  class="expand-btn"
+                  onclick="toggleCard(this.parentElement.parentElement)"
+                >
+                  <span>Learn More</span>
+                  <span class="expand-icon">▼</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Consulting -->
+            <div class="service-card" data-category="strategy">
+              <div class="service-card-inner">
+                <div class="service-icon">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M12 2v20M2 12h20"></path>
+                    <circle cx="12" cy="12" r="1"></circle>
+                  </svg>
+                </div>
+                <h3>Consulting</h3>
+                <p>
+                  Expert guidance on technology adoption and digital
+                  transformation. We help you navigate complex decisions and
+                  maximize ROI.
+                </p>
+                <div class="service-details">
+                  <div class="pricing-section">
+                    <div class="pricing-label">Starting From</div>
+                    <div class="pricing-value">$250/hr</div>
+                  </div>
+                  <ul class="service-features">
+                    <li>Technology Assessment</li>
+                    <li>Solution Architecture</li>
+                    <li>Implementation Guidance</li>
+                    <li>Team Training</li>
+                    <li>Ongoing Advisory</li>
+                  </ul>
+                </div>
+                <button
+                  class="expand-btn"
+                  onclick="toggleCard(this.parentElement.parentElement)"
+                >
+                  <span>Learn More</span>
+                  <span class="expand-icon">▼</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Mobile Development -->
+            <div class="service-card" data-category="development">
+              <div class="service-card-inner">
+                <div class="service-icon">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"
+                    ></path>
+                    <polyline points="13 2 13 9 20 9"></polyline>
+                    <rect x="9" y="13" width="6" height="6"></rect>
+                  </svg>
+                </div>
+                <h3>Mobile Development</h3>
+                <p>
+                  Native and cross-platform mobile apps that engage users. We
+                  build high-performance applications for iOS and Android.
+                </p>
+                <div class="service-details">
+                  <div class="pricing-section">
+                    <div class="pricing-label">Starting From</div>
+                    <div class="pricing-value">$8,000</div>
+                  </div>
+                  <ul class="service-features">
+                    <li>iOS & Android Native Apps</li>
+                    <li>Cross-platform Solutions</li>
+                    <li>App Store Optimization</li>
+                    <li>Push Notifications</li>
+                    <li>3 Months Support</li>
+                  </ul>
+                </div>
+                <button
+                  class="expand-btn"
+                  onclick="toggleCard(this.parentElement.parentElement)"
+                >
+                  <span>Learn More</span>
+                  <span class="expand-icon">▼</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Security & Maintenance -->
+            <div class="service-card" data-category="support">
+              <div class="service-card-inner">
+                <div class="service-icon">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"
+                    ></path>
+                    <polyline points="10 17 14 13 10 9"></polyline>
+                  </svg>
+                </div>
+                <h3>Security & Maintenance</h3>
+                <p>
+                  Comprehensive security audits and ongoing maintenance. Protect
+                  your systems with best practices and proactive monitoring.
+                </p>
+                <div class="service-details">
+                  <div class="pricing-section">
+                    <div class="pricing-label">Starting From</div>
+                    <div class="pricing-value">$1,500/mo</div>
+                  </div>
+                  <ul class="service-features">
+                    <li>Security Audits</li>
+                    <li>Vulnerability Testing</li>
+                    <li>System Monitoring</li>
+                    <li>Regular Backups</li>
+                    <li>24/7 Emergency Support</li>
+                  </ul>
+                </div>
+                <button
+                  class="expand-btn"
+                  onclick="toggleCard(this.parentElement.parentElement)"
+                >
+                  <span>Learn More</span>
+                  <span class="expand-icon">▼</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Service Details Section -->
+      <section class="about">
+        <div class="container">
+          <div class="about-content">
+            <div class="about-text">
+              <h2>Why Our Services Stand Out</h2>
+              <ul class="about-list">
+                <li>Expert team with diverse technical backgrounds</li>
+                <li>Agile methodology for faster delivery</li>
+                <li>Continuous support and optimization</li>
+                <li>Latest tools and technologies</li>
+                <li>Transparent pricing and communication</li>
+                <li>Risk mitigation and quality assurance</li>
+              </ul>
+              <a href="contact.html" class="btn btn-primary"
+                >Start Your Project</a
+              >
+            </div>
+            <div class="about-visual">
+              <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">On-time Delivery</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Technologies</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-content">
+            <h2>Ready to Transform Your Business?</h2>
+            <p>Let's discuss which services are right for you</p>
+            <a href="contact.html" class="btn btn-white"
+              >Get Free Consultation</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>CyberEU</h4>
+            <p>Premium digital solutions for modern businesses.</p>
+            <div class="social-links">
+              <a href="#" aria-label="Twitter">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"
+                  ></path>
+                </svg>
+              </a>
+              <a href="#" aria-label="LinkedIn">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"
+                  ></path>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+              <a href="#" aria-label="GitHub">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#services">Services</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="services.html">Web Development</a></li>
+              <li><a href="services.html">Digital Strategy</a></li>
+              <li><a href="services.html">Cloud Solutions</a></li>
+              <li><a href="services.html">Consulting</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+              <li><a href="#">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 CyberEU. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const navToggle = document.getElementById("navToggle");
+      const navMenu = document.getElementById("navMenu");
+
+      navToggle.addEventListener("click", () => {
+        navToggle.classList.toggle("active");
+        navMenu.classList.toggle("active");
+      });
+
+      // Close menu on link click
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          navToggle.classList.remove("active");
+          navMenu.classList.remove("active");
+        });
+      });
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+
+      // Interactive Service Card Toggle
+      function toggleCard(card) {
+        card.classList.toggle("expanded");
+      }
+
+      // Service Filtering
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const serviceCards = document.querySelectorAll(".service-card");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          // Update active button
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const filter = btn.getAttribute("data-filter");
+
+          // Filter cards with animation
+          serviceCards.forEach((card) => {
+            if (
+              filter === "all" ||
+              card.getAttribute("data-category") === filter
+            ) {
+              card.style.display = "flex";
+              card.style.animation = "cardSlideIn 0.6s ease-out forwards";
+            } else {
+              card.style.display = "none";
+            }
+          });
+
+          // Update count
+          const visibleCount = document.querySelectorAll(
+            '.service-card[style="display: flex;"]'
+          ).length;
+          document.getElementById("serviceCount").textContent = visibleCount;
+        });
+      });
+
+      // Close expanded card when clicking outside
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".service-card-inner")) {
+          document
+            .querySelectorAll(".service-card.expanded")
+            .forEach((card) => {
+              card.classList.remove("expanded");
+            });
+        }
+      });
+    </script>
+  </body>
+</html>
